@@ -12,30 +12,30 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Android SDK
         uses: android-actions/setup-android@v4
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
       - name: Install SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-
       - name: Extract project
         run: unzip -q edebi-ceviri-3-android-kaynak.zip
-
+      - name: Upload Android source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: edebi-ceviri-3-android-source
+          path: edebi-ceviri-3-android/
+          if-no-files-found: error
       - name: Build APK
         working-directory: edebi-ceviri-3-android
         run: gradle assembleDebug
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
