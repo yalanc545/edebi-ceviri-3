@@ -1,0 +1,22 @@
+name: Inspect Android Source
+on:
+  push:
+    branches:
+      - bilgin-android-rebuild
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract source archive
+        run: unzip -q edebi-ceviri-3-android-kaynak.zip -d extracted
+      - name: Upload Android source
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilgin-android-source
+          path: extracted/edebi-ceviri-3-android
+          if-no-files-found: error
